@@ -1,0 +1,3 @@
+python-docx
+pymorphy3
+rank_bm25

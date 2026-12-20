@@ -1,5 +1,5 @@
-llama-cpp-python=0.3.38
-sse_starlette=3.7.1
-starlette_context=0.5.1
-pydantic_settings=2.16.4
+llama-cpp-python==0.3.38
+sse_starlette==3.7.1
+starlette_context==0.5.1
+pydantic_settings==2.16.4
 

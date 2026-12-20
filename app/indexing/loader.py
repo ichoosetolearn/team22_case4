@@ -1,10 +1,19 @@
 import os
 from docx import Document
 
-
 def load_documents(data_dir: str) -> tuple[list[dict], list[str]]:
     if not os.path.isdir(data_dir):
-        raise FileNotFoundError(f"data_dir not found: {data_dir}")
+        data_dir_wrong = data_dir
+
+        if os.getenv("COLAB_RELEASE_TAG"):
+            data_dir = re.sub(
+                r'^\.',
+                r'/content',
+                data_dir
+            )
+
+    if not os.path.isdir(data_dir):
+        raise FileNotFoundError(f"data_dir not found: {data_dir_wrong}")
 
     docs: list[dict] = []
     errors: list[str] = []
@@ -28,7 +37,7 @@ def load_documents(data_dir: str) -> tuple[list[dict], list[str]]:
                     parts.append(p.text)
 
             for table in doc.tables:
-                print('a table was found')
+                # print('a table was found')
                 for row in table.rows:
                     for cell in row.cells:
                         if cell.text.strip():

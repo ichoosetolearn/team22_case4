@@ -62,7 +62,7 @@ async def ask(req: AskRequest) -> AskResponse:
     svc: RAGService = app.state.service
     try:
         result = await asyncio.wait_for(
-            svc.ask(req.question, req.mode, req.top_k),
+            svc.ask(req.question, req.mode, req.top_k, req.retrieval_method),
             timeout=app.state.settings.llm_timeout_sec,
         )
         return AskResponse(**result)
